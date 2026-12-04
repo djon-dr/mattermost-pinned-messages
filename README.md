@@ -20,7 +20,7 @@ git apply --check "$PATCH" && git apply "$PATCH"
 (cd server && go work init . ./public &&   go build -trimpath -o ../mattermost-patched ./cmd/mattermost)
 (cd webapp && npm ci &&   NODE_OPTIONS=--max-old-space-size=4096 npm run build)
 ./mattermost-patched version
-test -s webapp/channels/dist/index.html
+test -s webapp/channels/dist/root.html
 ```
 
 ## Установка
