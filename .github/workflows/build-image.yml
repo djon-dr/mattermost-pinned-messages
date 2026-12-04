@@ -60,7 +60,10 @@ jobs:
           ref="$IMAGE:$VERSION-$GITHUB_SHA"
           docker build --platform linux/amd64 --progress plain --tag "$ref" .
           docker run --rm --entrypoint /mattermost/bin/mattermost "$ref" version
-          docker run --rm --entrypoint /bin/sh "$ref" -ec 'test -s /mattermost/client/root.html'
+          container=$(docker create "$ref")
+          trap 'docker rm "$container" >/dev/null' EXIT
+          docker cp "$container:/mattermost/client/root.html" "$RUNNER_TEMP/mattermost-root.html"
+          test -s "$RUNNER_TEMP/mattermost-root.html"
 
       - name: Push to GitHub Container Registry
         if: github.ref == 'refs/heads/main'
