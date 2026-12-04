@@ -49,7 +49,7 @@ jobs:
           COPY src/webapp/ ./
           RUN npm install -g npm@11.6.2 && npm ci && \
               NODE_OPTIONS=--max-old-space-size=4096 npm run build && \
-              test -s channels/dist/index.html
+              test -s channels/dist/root.html
 
           FROM mattermost/mattermost-team-edition:12.1.0
           LABEL org.opencontainers.image.source="https://github.com/djon-dr/mattermost-pinned-messages"
@@ -60,7 +60,7 @@ jobs:
           ref="$IMAGE:$VERSION-$GITHUB_SHA"
           docker build --platform linux/amd64 --progress plain --tag "$ref" .
           docker run --rm --entrypoint /mattermost/bin/mattermost "$ref" version
-          docker run --rm --entrypoint /bin/sh "$ref" -ec 'test -s /mattermost/client/index.html'
+          docker run --rm --entrypoint /bin/sh "$ref" -ec 'test -s /mattermost/client/root.html'
 
       - name: Push to GitHub Container Registry
         if: github.ref == 'refs/heads/main'
